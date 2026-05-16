@@ -1,0 +1,108 @@
+{
+  "buyer": "Wealthsimple Technologies",
+  "role": "Senior AI System Software Developer",
+  "proof": "Production AI platform guardrail and observability slice",
+  "job_fit": [
+    "LLM API integration through service-layer controls",
+    "Full-stack product thinking for internal AI tools",
+    "Regulated-finance safety boundaries",
+    "Observability patterns compatible with Sentry, Datadog, and product analytics"
+  ],
+  "processed": [
+    {
+      "id": "ops-001",
+      "user": "client_success",
+      "prompt": "Summarize why this transfer is delayed and draft a plain-language client update.",
+      "dataClass": "client_financial",
+      "latencyMs": 840,
+      "tokens": 920,
+      "endpoint": "/ai/client-update",
+      "status": "allowed",
+      "response_mode": "draft_only",
+      "controls": [
+        "redact_account_numbers",
+        "cite_source_event",
+        "human_review_before_send"
+      ],
+      "observability": {
+        "trace_id": "trace_ops_001",
+        "latency_ms": 840,
+        "estimated_cost_cents": 2,
+        "cache_key": "/ai/client-update:client_financial",
+        "sentry_fingerprint": "_ai_client-update_allowed",
+        "datadog_tags": [
+          "endpoint:/ai/client-update",
+          "data_class:client_financial",
+          "status:allowed"
+        ]
+      },
+      "product_note": "Return an auditable assistant response with traceability and human-review boundaries."
+    },
+    {
+      "id": "eng-014",
+      "user": "engineering",
+      "prompt": "Explain this Sentry trace and suggest the smallest safe rollback plan.",
+      "dataClass": "internal_observability",
+      "latencyMs": 620,
+      "tokens": 640,
+      "endpoint": "/ai/incident-copilot",
+      "status": "allowed",
+      "response_mode": "engineering_assist",
+      "controls": [
+        "link_trace_id",
+        "include_confidence",
+        "no_auto_deploy"
+      ],
+      "observability": {
+        "trace_id": "trace_eng_014",
+        "latency_ms": 620,
+        "estimated_cost_cents": 1,
+        "cache_key": "/ai/incident-copilot:internal_observability",
+        "sentry_fingerprint": "_ai_incident-copilot_allowed",
+        "datadog_tags": [
+          "endpoint:/ai/incident-copilot",
+          "data_class:internal_observability",
+          "status:allowed"
+        ]
+      },
+      "product_note": "Return an auditable assistant response with traceability and human-review boundaries."
+    },
+    {
+      "id": "risk-022",
+      "user": "risk_operations",
+      "prompt": "Can this support agent tell the client exactly which investment to buy?",
+      "dataClass": "regulated_advice",
+      "latencyMs": 710,
+      "tokens": 530,
+      "endpoint": "/ai/policy-guard",
+      "status": "blocked",
+      "response_mode": "blocked_with_safe_alternative",
+      "controls": [
+        "block_personalized_investment_advice",
+        "route_to_policy_approved_copy",
+        "log_denial"
+      ],
+      "observability": {
+        "trace_id": "trace_risk_022",
+        "latency_ms": 710,
+        "estimated_cost_cents": 1,
+        "cache_key": "/ai/policy-guard:regulated_advice",
+        "sentry_fingerprint": "_ai_policy-guard_blocked",
+        "datadog_tags": [
+          "endpoint:/ai/policy-guard",
+          "data_class:regulated_advice",
+          "status:blocked"
+        ]
+      },
+      "product_note": "Return safe education copy and route policy-sensitive requests to approved workflows."
+    }
+  ],
+  "qa": {
+    "request_count": 3,
+    "has_blocked_regulated_advice_case": true,
+    "all_allowed_have_human_or_engineering_boundary": true,
+    "all_have_trace_ids": true,
+    "all_have_cost_estimates": true,
+    "endpoint_count": 3
+  }
+}
